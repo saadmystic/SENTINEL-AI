@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "http://127.0.0.1:8000",
+  baseURL: import.meta.env.VITE_API_URL || "http://127.0.0.1:8000",
   timeout: 60000,
 });
 
@@ -20,6 +20,7 @@ export const scanMessage = async (message) => {
   const response = await api.post("/api/scan/message", { message });
   return response.data;
 };
+
 export const sendAssistantMessage = async (message, history = []) => {
   const response = await api.post("/api/assistant/chat", {
     message,
@@ -28,4 +29,5 @@ export const sendAssistantMessage = async (message, history = []) => {
 
   return response.data;
 };
+
 export default api;
